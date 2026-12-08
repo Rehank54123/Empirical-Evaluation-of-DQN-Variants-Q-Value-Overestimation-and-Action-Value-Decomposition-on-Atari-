@@ -1,7 +1,5 @@
 """
-Standard DeepMind Atari Preprocessing Wrappers for Gymnasium.
-Conforms to the preprocessing specifications introduced in Mnih et al. (Nature 2015).
-Compatible with gymnasium and ale-py.
+Atari 2600 preprocessing wrappers for Gymnasium and ALE-py (Mnih et al., 2015).
 """
 
 import os
@@ -237,12 +235,7 @@ def make_atari_env(
     stack_frames: int = 4,
     clip_rewards: bool = True
 ):
-    """
-    Factory function producing standard DeepMind-compliant Atari environment wrappers.
-    Args:
-        env_id: Gymnasium environment ID (e.g. 'ALE/Pong-v5' or 'PongNoFrameskip-v4')
-        is_eval: If True, disables EpisodicLifeEnv and ClipRewardEnv to record true episode returns.
-    """
+    """Build wrapped Atari environment. Disables episodic life and reward clipping during eval."""
     env = gym.make(env_id)
     if noop_max > 0:
         env = NoopResetEnv(env, noop_max=noop_max)

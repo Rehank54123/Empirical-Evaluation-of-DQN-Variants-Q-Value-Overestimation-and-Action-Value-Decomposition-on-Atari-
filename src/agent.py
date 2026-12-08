@@ -1,12 +1,5 @@
 """
-Unified DQN Agent supporting Vanilla DQN, Double DQN, and Dueling Double DQN.
-Implements:
-- Linear epsilon-greedy exploration schedule
-- Double Q-learning target decoupling
-- Dueling architecture support
-- Huber loss (Smooth L1) with gradient clipping
-- Periodic target network synchronization
-- Average Q-value estimation tracking for overestimation bias analysis
+DQN agent supporting Vanilla DQN, Double DQN, Dueling DQN, and Dueling Double DQN.
 """
 
 import copy
@@ -55,7 +48,7 @@ class DQNAgent:
         # Optimizer: RMSProp (Mnih et al.) or Adam (standard modern practice)
         self.optimizer = torch.optim.Adam(self.online_net.parameters(), lr=lr, eps=1e-5)
 
-        # Mode flags
+        # Enable Double Q-learning target decoupling when 'double' is in algo name
         self.is_double = "double" in self.algo
 
     def set_env_step(self, step: int):
@@ -70,10 +63,7 @@ class DQNAgent:
         return self.eps_start + fraction * (self.eps_end - self.eps_start)
 
     def select_action(self, state: np.ndarray, eval_mode: bool = False, eval_eps: float = 0.01) -> int:
-        """
-        Epsilon-greedy action selection.
-        If eval_mode is True, uses eval_eps (near-greedy policy as per assignment spec).
-        """
+        """Epsilon-greedy action selection (uses eval_eps during evaluation)."""
         eps = eval_eps if eval_mode else self.epsilon
 
         if np.random.rand() < eps:

@@ -1,11 +1,6 @@
 """
-Evaluation Protocol for Atari DQN Agents.
-Conforms to project requirements:
-- Evaluates agent over 30 episodes using near-greedy policy (epsilon = 0.01)
-- Computes mean and median episode return
-- Computes variance and standard error
-- Records Q-value estimates along trajectories
-- Converts raw returns to Human-Normalized Scores (HNS)
+Evaluation utilities for trained Atari DQN checkpoints.
+Runs near-greedy test episodes and computes return statistics, Q-values, and HNS.
 """
 
 import argparse

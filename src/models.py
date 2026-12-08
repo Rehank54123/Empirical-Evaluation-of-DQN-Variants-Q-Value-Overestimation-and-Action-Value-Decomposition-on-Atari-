@@ -1,9 +1,5 @@
 """
-Neural Network Architectures for DQN Variants on Atari.
-Implements:
-1. Nature CNN Backbone (Mnih et al., 2015)
-2. Vanilla DQN / Double DQN Network (identical network architecture, different target formulation)
-3. Dueling DQN Network (Wang et al., 2016) with value and advantage streams
+Neural network architectures for Atari DQN variants (Nature CNN, Standard DQN, Dueling DQN).
 """
 
 import torch
@@ -12,11 +8,7 @@ import torch.nn.functional as F
 
 
 class NatureCNN(nn.Module):
-    """
-    Standard DeepMind Nature CNN feature extractor (Mnih et al., Nature 2015).
-    Input: (batch_size, 4, 84, 84) - 4 stacked grayscale frames
-    Output: (batch_size, 3136) flattened feature vector
-    """
+    """Nature CNN feature extractor (Mnih et al., 2015). Input: (B, 4, 84, 84) -> Output: (B, 3136)."""
     def __init__(self, in_channels: int = 4):
         super().__init__()
         self.conv1 = nn.Conv2d(in_channels, 32, kernel_size=8, stride=4)
@@ -42,11 +34,7 @@ class NatureCNN(nn.Module):
 
 
 class StandardDQN(nn.Module):
-    """
-    Standard Deep Q-Network (Mnih et al., 2015).
-    Used for both Vanilla DQN and Double DQN (DDQN uses the same architecture,
-    differing only in the Bellman update target formulation).
-    """
+    """Standard Q-network head on top of NatureCNN (used for Vanilla DQN and Double DQN)."""
     def __init__(self, in_channels: int = 4, num_actions: int = 4):
         super().__init__()
         self.feature_extractor = NatureCNN(in_channels=in_channels)
@@ -70,15 +58,8 @@ class StandardDQN(nn.Module):
 
 class DuelingDQN(nn.Module):
     """
-    Dueling Network Architecture (Wang et al., 2016).
-    Decomposes Q(s, a) into:
-      V(s): Scalar state-value function
-      A(s, a): Action advantage function
-    
-    Identifiability Constraint:
-      Q(s, a) = V(s) + (A(s, a) - 1/|A| * sum_{a'} A(s, a'))
-    Subtracting the mean advantage ensures stability in optimization
-    and uniquely identifies V(s) and A(s, a).
+    Dueling Q-network (Wang et al., 2016) decomposing Q(s, a) into V(s) and A(s, a):
+    Q(s, a) = V(s) + (A(s, a) - mean_a' A(s, a'))
     """
     def __init__(self, in_channels: int = 4, num_actions: int = 4):
         super().__init__()

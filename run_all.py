@@ -1,7 +1,5 @@
 """
-Master Orchestrator to Run Atari DQN Variant Experiments.
-Executes training across games and algorithms, saves logs to runs/,
-and automatically generates publication figures upon completion.
+Run DQN variant experiments across all configured Atari environments.
 """
 
 import argparse
@@ -21,9 +19,9 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int, default=[1],
                         help="Random seeds to train.")
     parser.add_argument("--timesteps", type=int, default=250_000,
-                        help="Total environment interaction steps per run (default: 250k for fast convergence).")
+                        help="Total environment steps per run.")
     parser.add_argument("--eval_freq", type=int, default=50_000,
-                        help="Evaluation frequency in environment steps (default: 50k).")
+                        help="Evaluation frequency in environment steps.")
     parser.add_argument("--eval_episodes", type=int, default=30,
                         help="Number of near-greedy evaluation episodes.")
     parser.add_argument("--output_dir", type=str, default="runs",

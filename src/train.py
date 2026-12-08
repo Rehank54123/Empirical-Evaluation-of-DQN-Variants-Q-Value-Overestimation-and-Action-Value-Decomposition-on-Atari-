@@ -1,12 +1,6 @@
 """
-Training Script for Atari DQN Variants.
-Supports Vanilla DQN, Double DQN, and Dueling Double DQN across multiple seeds and games.
-Tracks:
-- Episodic rewards and lengths
-- Training losses and epsilon decay
-- Fixed-state evaluation Q-values for Q-bias curves
-- Periodic evaluation protocol (30 near-greedy episodes)
-- Saves checkpoints and structured logs (JSON)
+Training script for Atari DQN variants (Vanilla DQN, Double DQN, Dueling DQN).
+Logs episodic returns, periodic evaluation stats, holdout Q-values, and checkpoints.
 """
 
 import argparse
@@ -40,8 +34,8 @@ def train(
     algo: str = "double_dqn",
     game_key: str = "pong",
     seed: int = 1,
-    total_timesteps: int = 500_000,
-    eval_frequency: int = 25_000,
+    total_timesteps: int = 250_000,
+    eval_frequency: int = 50_000,
     eval_episodes: int = 30,
     output_dir: str = "runs",
     device: str = "auto"
@@ -49,15 +43,14 @@ def train(
     if device == "auto":
         if torch.cuda.is_available():
             try:
-                # Test whether device kernel image is compatible
                 _test = torch.zeros(1, device="cuda") + 1
                 device = "cuda"
-            except Exception as e:
-                print(f"[Notice] CUDA is present ({torch.cuda.get_device_name(0)}) but kernels are not compiled for sm_120. Falling back to CPU for execution.")
+            except Exception:
+                print(f"[Notice] CUDA device ({torch.cuda.get_device_name(0)}) unsupported by current PyTorch build; falling back to CPU.")
                 device = "cpu"
         else:
             device = "cpu"
-    print(f"--> Initializing Training: Algo={algo}, Game={game_key}, Seed={seed}, Device={device}")
+    print(f"Training {algo} on {game_key} (seed={seed}, device={device})")
 
     set_seed(seed)
 
@@ -203,8 +196,8 @@ if __name__ == "__main__":
     parser.add_argument("--algo", type=str, default="double_dqn", choices=["vanilla_dqn", "double_dqn", "dueling_dqn"])
     parser.add_argument("--game", type=str, default="pong", choices=["pong", "spaceinvaders", "mspacman", "seaquest"])
     parser.add_argument("--seed", type=int, default=1)
-    parser.add_argument("--timesteps", type=int, default=500_000)
-    parser.add_argument("--eval_freq", type=int, default=25_000)
+    parser.add_argument("--timesteps", type=int, default=250_000)
+    parser.add_argument("--eval_freq", type=int, default=50_000)
     parser.add_argument("--eval_episodes", type=int, default=30)
     parser.add_argument("--output_dir", type=str, default="runs")
     parser.add_argument("--device", type=str, default="auto")
