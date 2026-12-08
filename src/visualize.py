@@ -135,14 +135,14 @@ def plot_learning_curves(runs_data, output_path: str = "figures/learning_curves.
 
 
 def plot_q_value_overestimation(runs_data, output_path: str = "figures/q_overestimation_curves.png"):
-    """Plot average predicted max-Q on fixed holdout states across training steps (RQ1)."""
+    """Plot average predicted max-Q on fixed probe states across training steps (RQ1)."""
     fig, axes = plt.subplots(2, 2, figsize=(12.5, 8.6))
     axes = axes.flatten()
 
     for idx, game in enumerate(GAMES):
         ax = axes[idx]
         ax.set_title(GAME_TITLES[game], fontweight="bold")
-        ax.set_ylabel("Mean Holdout Max Q-Value")
+        ax.set_ylabel("Mean Fixed-Probe Max Q-Value")
         ax.set_xlabel("Environment Steps")
         ax.xaxis.set_major_formatter(ticker.FuncFormatter(format_k_ticks))
 
@@ -309,8 +309,8 @@ def plot_human_normalized_comparison(results_dict: dict, output_path: str = "fig
     ax.set_xticks(x)
     ax.set_xticklabels(game_labels, fontweight="bold")
     ax.axhline(0.0, color="#2c3e50", linestyle="-", linewidth=0.9)
-    top_y = max(35.0, max(all_vals) * 1.22 if all_vals else 35.0)
-    low_y = min(-3.0, min(all_vals) - 4.0 if all_vals else -3.0)
+    top_y = max(24.0, max(all_vals) * 1.25 if all_vals else 24.0)
+    low_y = min(-2.0, min(all_vals) - 3.0 if all_vals else -2.0)
     ax.set_ylim(low_y, top_y)
     ax.legend(loc="upper right", framealpha=0.92)
 
@@ -520,10 +520,10 @@ def plot_qualitative_examples(runs_dir: str = "runs", output_path: str = "figure
 
     # Use best-performing checkpoint per game
     best_models = [
-        ("pong", "dueling_dqn", "Dueling DQN"),
-        ("spaceinvaders", "double_dqn", "Double DQN"),
-        ("mspacman", "double_dqn", "Double DQN"),
-        ("seaquest", "dueling_dqn", "Dueling DQN"),
+        ("pong", "double_dqn", "Double DQN"),
+        ("spaceinvaders", "dueling_dqn", "Dueling DQN"),
+        ("mspacman", "dueling_dqn", "Dueling DQN"),
+        ("seaquest", "double_dqn", "Double DQN"),
     ]
 
     fig, axes = plt.subplots(2, 4, figsize=(12.4, 6.6))

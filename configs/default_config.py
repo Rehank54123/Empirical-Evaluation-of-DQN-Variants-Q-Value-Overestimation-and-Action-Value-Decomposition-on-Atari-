@@ -48,6 +48,7 @@ DEFAULT_HYPERPARAMS = {
     "frame_stack": 4,
     "frame_skip": 4,
     "noop_max": 30,
+    "repeat_action_probability": 0.25,
 
     # Optimization
     "batch_size": 32,

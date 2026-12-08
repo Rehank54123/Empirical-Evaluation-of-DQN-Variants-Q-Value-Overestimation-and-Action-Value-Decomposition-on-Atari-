@@ -1,6 +1,6 @@
 """
 Training script for Atari DQN variants (Vanilla DQN, Double DQN, Dueling DQN).
-Logs episodic returns, periodic evaluation stats, holdout Q-values, and checkpoints.
+Logs episodic returns, periodic evaluation stats, fixed-probe Q-values, and checkpoints.
 """
 
 import argparse
@@ -65,12 +65,26 @@ def train(
     ckpt_dir = os.path.join(run_dir, "checkpoints")
     os.makedirs(ckpt_dir, exist_ok=True)
 
-    # Create Environments
-    train_env = make_atari_env(env_id, is_eval=False)
-    eval_env = make_atari_env(env_id, is_eval=True)
+    # Create Environments (base frameskip=1 + MaxAndSkipEnv(skip=4) => exact 4-frame skip)
+    hparams = DEFAULT_HYPERPARAMS
+    train_env = make_atari_env(
+        env_id,
+        is_eval=False,
+        noop_max=hparams["noop_max"],
+        frame_skip=hparams["frame_skip"],
+        stack_frames=hparams["frame_stack"],
+        repeat_action_probability=hparams["repeat_action_probability"],
+    )
+    eval_env = make_atari_env(
+        env_id,
+        is_eval=True,
+        noop_max=hparams["noop_max"],
+        frame_skip=hparams["frame_skip"],
+        stack_frames=hparams["frame_stack"],
+        repeat_action_probability=hparams["repeat_action_probability"],
+    )
 
     num_actions = train_env.action_space.n
-    hparams = DEFAULT_HYPERPARAMS
 
     agent = DQNAgent(
         algo=algo,
@@ -91,8 +105,8 @@ def train(
         device=device
     )
 
-    # Fixed states holdout pool for Q-bias overestimation curve tracking
-    fixed_eval_states = None
+    # Fixed probe state set sampled from replay buffer after warm-up for Q-value trajectory tracking
+    fixed_probe_states = None
 
     # Logging structures
     metrics = {
@@ -100,6 +114,16 @@ def train(
         "game": game_key,
         "env_id": env_id,
         "seed": seed,
+        "env_config": {
+            "base_frameskip": 1,
+            "wrapper_frame_skip": hparams["frame_skip"],
+            "effective_frame_skip": hparams["frame_skip"],
+            "repeat_action_probability": hparams["repeat_action_probability"],
+            "noop_max": hparams["noop_max"],
+            "frame_stack": hparams["frame_stack"],
+            "total_env_steps": total_timesteps,
+            "total_raw_frames": total_timesteps * hparams["frame_skip"],
+        },
         "train_episodes": [],
         "evaluations": [],
         "q_bias_tracking": []
@@ -127,10 +151,10 @@ def train(
             batch = buffer.sample(hparams["batch_size"])
             agent.update(batch)
 
-        # Collect holdout states once buffer is warm for steady Q-overestimation evaluation
-        if fixed_eval_states is None and step >= hparams["learning_starts"]:
+        # Collect fixed probe states once buffer is warm for Q-value trajectory tracking
+        if fixed_probe_states is None and step >= hparams["learning_starts"]:
             fixed_batch = buffer.sample(min(128, len(buffer)))
-            fixed_eval_states = fixed_batch[0].clone()
+            fixed_probe_states = fixed_batch[0].clone()
 
         # Handle episode termination in training environment
         if done:
@@ -156,13 +180,16 @@ def train(
             eval_stats["human_normalized_score"] = float(hns)
             metrics["evaluations"].append(eval_stats)
 
-            # Track Q-value overestimation on fixed holdout state set
-            if fixed_eval_states is not None:
-                avg_holdout_q = agent.compute_average_q(fixed_eval_states)
+            # Track predicted max-Q on fixed probe state set alongside empirical eval return
+            if fixed_probe_states is not None:
+                avg_probe_q = agent.compute_average_q(fixed_probe_states)
                 metrics["q_bias_tracking"].append({
                     "step": step,
-                    "avg_q": float(avg_holdout_q),
-                    "mean_eval_return": eval_stats["mean_return"]
+                    "avg_q": float(avg_probe_q),
+                    "mean_eval_return": eval_stats["mean_return"],
+                    "mean_eval_q": eval_stats["mean_eval_q"],
+                    "mean_eval_mc_return": eval_stats["mean_eval_mc_return"],
+                    "mean_q_bias": eval_stats["mean_q_bias"]
                 })
 
             elapsed = time.time() - start_time

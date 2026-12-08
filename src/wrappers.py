@@ -233,10 +233,18 @@ def make_atari_env(
     noop_max: int = 30,
     frame_skip: int = 4,
     stack_frames: int = 4,
-    clip_rewards: bool = True
+    clip_rewards: bool = True,
+    repeat_action_probability: float = 0.25
 ):
-    """Build wrapped Atari environment. Disables episodic life and reward clipping during eval."""
-    env = gym.make(env_id)
+    """Build wrapped Atari environment with frameskip=1 on the base ALE env so
+    MaxAndSkipEnv applies an exact `frame_skip` repeat with last-2-frame max-pooling.
+    Retains standard ALE-v5 sticky actions (`repeat_action_probability=0.25`).
+    Disables episodic life and reward clipping during eval."""
+    env = gym.make(
+        env_id,
+        frameskip=1,
+        repeat_action_probability=repeat_action_probability,
+    )
     if noop_max > 0:
         env = NoopResetEnv(env, noop_max=noop_max)
     if frame_skip > 0:

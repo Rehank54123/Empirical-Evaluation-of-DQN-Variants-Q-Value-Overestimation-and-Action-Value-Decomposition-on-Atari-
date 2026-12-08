@@ -14,11 +14,14 @@ from src.normalization import compute_human_normalized_score
 def evaluate_policy(agent, env, episodes: int = 30, eval_eps: float = 0.01):
     """
     Evaluates policy across `episodes` runs.
-    Returns dictionary of evaluation statistics.
+    Returns dictionary of evaluation statistics, including sample SEM (ddof=1)
+    and empirical discounted clipped returns matching the training Bellman target.
     """
     returns = []
     lengths = []
     avg_q_per_ep = []
+    avg_mc_per_ep = []
+    gamma = getattr(agent, "gamma", 0.99)
 
     for ep in range(episodes):
         obs, _ = env.reset(seed=1000 + ep)
@@ -26,6 +29,9 @@ def evaluate_policy(agent, env, episodes: int = 30, eval_eps: float = 0.01):
         ep_return = 0.0
         ep_len = 0
         ep_q_vals = []
+        ep_clip_rewards = []
+        ep_life_dones = []
+        lives_before = env.unwrapped.ale.lives() if hasattr(env.unwrapped, "ale") else 0
 
         while not done:
             action = agent.select_action(obs, eval_mode=True, eval_eps=eval_eps)
@@ -41,23 +47,46 @@ def evaluate_policy(agent, env, episodes: int = 30, eval_eps: float = 0.01):
             ep_len += 1
             done = terminated or truncated
 
+            lives_after = env.unwrapped.ale.lives() if hasattr(env.unwrapped, "ale") else 0
+            life_lost = 0 < lives_after < lives_before
+            lives_before = lives_after
+
+            ep_clip_rewards.append(float(np.sign(reward)))
+            ep_life_dones.append(done or life_lost)
+
+        # Compute empirical discounted clipped return (matching training EpisodicLife + ClipReward)
+        ep_mc_vals = []
+        g = 0.0
+        for r_c, ld in zip(reversed(ep_clip_rewards), reversed(ep_life_dones)):
+            g = r_c if ld else (r_c + gamma * g)
+            ep_mc_vals.append(g)
+
         returns.append(ep_return)
         lengths.append(ep_len)
         avg_q_per_ep.append(np.mean(ep_q_vals) if ep_q_vals else 0.0)
+        avg_mc_per_ep.append(np.mean(ep_mc_vals) if ep_mc_vals else 0.0)
 
-    returns = np.array(returns)
-    lengths = np.array(lengths)
-    avg_q_per_ep = np.array(avg_q_per_ep)
+    returns = np.array(returns, dtype=np.float64)
+    lengths = np.array(lengths, dtype=np.float64)
+    avg_q_per_ep = np.array(avg_q_per_ep, dtype=np.float64)
+    avg_mc_per_ep = np.array(avg_mc_per_ep, dtype=np.float64)
+
+    ddof = 1 if episodes > 1 else 0
+    std_ret = float(np.std(returns, ddof=ddof))
+    mean_eval_q = float(np.mean(avg_q_per_ep))
+    mean_eval_mc = float(np.mean(avg_mc_per_ep))
 
     stats = {
         "mean_return": float(np.mean(returns)),
         "median_return": float(np.median(returns)),
-        "std_return": float(np.std(returns)),
-        "sem_return": float(np.std(returns) / np.sqrt(episodes)),
+        "std_return": std_ret,
+        "sem_return": float(std_ret / np.sqrt(episodes)),
         "min_return": float(np.min(returns)),
         "max_return": float(np.max(returns)),
         "mean_length": float(np.mean(lengths)),
-        "mean_eval_q": float(np.mean(avg_q_per_ep)),
+        "mean_eval_q": mean_eval_q,
+        "mean_eval_mc_return": mean_eval_mc,
+        "mean_q_bias": float(mean_eval_q - mean_eval_mc),
         "raw_returns": returns.tolist(),
         "episodes": episodes
     }
