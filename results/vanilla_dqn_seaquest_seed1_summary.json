@@ -1,0 +1,196 @@
+{
+  "algo": "vanilla_dqn",
+  "game": "seaquest",
+  "env_id": "ALE/Seaquest-v5",
+  "seed": 1,
+  "env_config": {
+    "base_frameskip": 1,
+    "wrapper_frame_skip": 4,
+    "effective_frame_skip": 4,
+    "repeat_action_probability": 0.25,
+    "noop_max": 30,
+    "frame_stack": 4,
+    "total_env_steps": 250000,
+    "total_raw_frames": 1000000
+  },
+  "num_train_episodes": 1229,
+  "evaluations": [
+    {
+      "mean_return": 412.0,
+      "median_return": 400.0,
+      "std_return": 99.59919678390986,
+      "sem_return": 44.54211490264017,
+      "min_return": 280.0,
+      "max_return": 520.0,
+      "mean_length": 1304.6,
+      "mean_eval_q": 1.5745548675294536,
+      "mean_eval_mc_return": 1.275004706324793,
+      "mean_q_bias": 0.2995501612046607,
+      "raw_returns": [
+        280.0,
+        360.0,
+        400.0,
+        500.0,
+        520.0
+      ],
+      "episodes": 5,
+      "step": 50000,
+      "human_normalized_score": 0.008183621800444432
+    },
+    {
+      "mean_return": 200.0,
+      "median_return": 200.0,
+      "std_return": 64.8074069840786,
+      "sem_return": 28.982753492378873,
+      "min_return": 120.0,
+      "max_return": 300.0,
+      "mean_length": 762.6,
+      "mean_eval_q": 3.0815077389142553,
+      "mean_eval_mc_return": 0.9095379475290452,
+      "mean_q_bias": 2.17196979138521,
+      "raw_returns": [
+        200.0,
+        180.0,
+        300.0,
+        120.0,
+        200.0
+      ],
+      "episodes": 5,
+      "step": 100000,
+      "human_normalized_score": 0.0031343557303215573
+    },
+    {
+      "mean_return": 300.0,
+      "median_return": 300.0,
+      "std_return": 130.38404810405297,
+      "sem_return": 58.309518948453,
+      "min_return": 140.0,
+      "max_return": 480.0,
+      "mean_length": 930.2,
+      "mean_eval_q": 4.491474440232126,
+      "mean_eval_mc_return": 1.1660302482456177,
+      "mean_q_bias": 3.3254441919865076,
+      "raw_returns": [
+        360.0,
+        220.0,
+        140.0,
+        300.0,
+        480.0
+      ],
+      "episodes": 5,
+      "step": 150000,
+      "human_normalized_score": 0.005516085008681403
+    },
+    {
+      "mean_return": 192.0,
+      "median_return": 200.0,
+      "std_return": 72.93833011524188,
+      "sem_return": 32.61901286060018,
+      "min_return": 80.0,
+      "max_return": 280.0,
+      "mean_length": 683.4,
+      "mean_eval_q": 5.495085931844845,
+      "mean_eval_mc_return": 0.9644675482974663,
+      "mean_q_bias": 4.530618383547379,
+      "raw_returns": [
+        180.0,
+        80.0,
+        280.0,
+        200.0,
+        220.0
+      ],
+      "episodes": 5,
+      "step": 200000,
+      "human_normalized_score": 0.0029438173880527697
+    },
+    {
+      "mean_return": 267.3333333333333,
+      "median_return": 260.0,
+      "std_return": 83.78681211895743,
+      "sem_return": 15.297309006333403,
+      "min_return": 120.0,
+      "max_return": 460.0,
+      "mean_length": 884.5333333333333,
+      "mean_eval_q": 6.1621624254560174,
+      "mean_eval_mc_return": 1.0842607063225946,
+      "mean_q_bias": 5.077901719133423,
+      "raw_returns": [
+        140.0,
+        260.0,
+        200.0,
+        340.0,
+        120.0,
+        340.0,
+        160.0,
+        220.0,
+        240.0,
+        220.0,
+        200.0,
+        280.0,
+        380.0,
+        260.0,
+        340.0,
+        460.0,
+        440.0,
+        180.0,
+        280.0,
+        360.0,
+        260.0,
+        260.0,
+        200.0,
+        240.0,
+        260.0,
+        340.0,
+        360.0,
+        180.0,
+        240.0,
+        260.0
+      ],
+      "episodes": 30,
+      "step": 250000,
+      "human_normalized_score": 0.004738053444417187
+    }
+  ],
+  "q_bias_tracking": [
+    {
+      "step": 50000,
+      "avg_q": 1.247196078300476,
+      "mean_eval_return": 412.0,
+      "mean_eval_q": 1.5745548675294536,
+      "mean_eval_mc_return": 1.275004706324793,
+      "mean_q_bias": 0.2995501612046607
+    },
+    {
+      "step": 100000,
+      "avg_q": 2.954723834991455,
+      "mean_eval_return": 200.0,
+      "mean_eval_q": 3.0815077389142553,
+      "mean_eval_mc_return": 0.9095379475290452,
+      "mean_q_bias": 2.17196979138521
+    },
+    {
+      "step": 150000,
+      "avg_q": 4.28153133392334,
+      "mean_eval_return": 300.0,
+      "mean_eval_q": 4.491474440232126,
+      "mean_eval_mc_return": 1.1660302482456177,
+      "mean_q_bias": 3.3254441919865076
+    },
+    {
+      "step": 200000,
+      "avg_q": 5.242649078369141,
+      "mean_eval_return": 192.0,
+      "mean_eval_q": 5.495085931844845,
+      "mean_eval_mc_return": 0.9644675482974663,
+      "mean_q_bias": 4.530618383547379
+    },
+    {
+      "step": 250000,
+      "avg_q": 5.90549898147583,
+      "mean_eval_return": 267.3333333333333,
+      "mean_eval_q": 6.1621624254560174,
+      "mean_eval_mc_return": 1.0842607063225946,
+      "mean_q_bias": 5.077901719133423
+    }
+  ]
+}

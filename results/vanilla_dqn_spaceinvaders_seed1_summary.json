@@ -1,0 +1,196 @@
+{
+  "algo": "vanilla_dqn",
+  "game": "spaceinvaders",
+  "env_id": "ALE/SpaceInvaders-v5",
+  "seed": 1,
+  "env_config": {
+    "base_frameskip": 1,
+    "wrapper_frame_skip": 4,
+    "effective_frame_skip": 4,
+    "repeat_action_probability": 0.25,
+    "noop_max": 30,
+    "frame_stack": 4,
+    "total_env_steps": 250000,
+    "total_raw_frames": 1000000
+  },
+  "num_train_episodes": 1398,
+  "evaluations": [
+    {
+      "mean_return": 139.0,
+      "median_return": 90.0,
+      "std_return": 116.8011130083956,
+      "sem_return": 52.23504570688151,
+      "min_return": 45.0,
+      "max_return": 340.0,
+      "mean_length": 584.8,
+      "mean_eval_q": 0.7298869170975089,
+      "mean_eval_mc_return": 0.9139363969146348,
+      "mean_q_bias": -0.18404947981712594,
+      "raw_returns": [
+        135.0,
+        85.0,
+        90.0,
+        340.0,
+        45.0
+      ],
+      "episodes": 5,
+      "step": 50000,
+      "human_normalized_score": -0.005918327086210298
+    },
+    {
+      "mean_return": 237.0,
+      "median_return": 260.0,
+      "std_return": 190.97120201747697,
+      "sem_return": 85.4049178911847,
+      "min_return": 40.0,
+      "max_return": 495.0,
+      "mean_length": 582.6,
+      "mean_eval_q": 1.4063456269020573,
+      "mean_eval_mc_return": 1.5460767643150384,
+      "mean_q_bias": -0.13973113741298104,
+      "raw_returns": [
+        60.0,
+        495.0,
+        330.0,
+        40.0,
+        260.0
+      ],
+      "episodes": 5,
+      "step": 100000,
+      "human_normalized_score": 0.05852567896363517
+    },
+    {
+      "mean_return": 128.0,
+      "median_return": 135.0,
+      "std_return": 75.79577824654879,
+      "sem_return": 33.89690251335658,
+      "min_return": 45.0,
+      "max_return": 245.0,
+      "mean_length": 424.4,
+      "mean_eval_q": 1.8898346292650268,
+      "mean_eval_mc_return": 1.0169425520549895,
+      "mean_q_bias": 0.8728920772100373,
+      "raw_returns": [
+        80.0,
+        45.0,
+        135.0,
+        135.0,
+        245.0
+      ],
+      "episodes": 5,
+      "step": 150000,
+      "human_normalized_score": -0.013151837969356216
+    },
+    {
+      "mean_return": 201.0,
+      "median_return": 245.0,
+      "std_return": 116.586877477699,
+      "sem_return": 52.13923666491484,
+      "min_return": 30.0,
+      "max_return": 325.0,
+      "mean_length": 542.8,
+      "mean_eval_q": 2.2765168363071755,
+      "mean_eval_mc_return": 1.4772647752700183,
+      "mean_q_bias": 0.7992520610371572,
+      "raw_returns": [
+        30.0,
+        265.0,
+        245.0,
+        325.0,
+        140.0
+      ],
+      "episodes": 5,
+      "step": 200000,
+      "human_normalized_score": 0.034852370618793975
+    },
+    {
+      "mean_return": 204.66666666666666,
+      "median_return": 182.5,
+      "std_return": 82.02116351508198,
+      "sem_return": 14.97494715001004,
+      "min_return": 105.0,
+      "max_return": 485.0,
+      "mean_length": 490.2,
+      "mean_eval_q": 2.5524882398126567,
+      "mean_eval_mc_return": 1.6755483845316954,
+      "mean_q_bias": 0.8769398552809613,
+      "raw_returns": [
+        285.0,
+        165.0,
+        485.0,
+        155.0,
+        155.0,
+        210.0,
+        235.0,
+        295.0,
+        270.0,
+        230.0,
+        185.0,
+        205.0,
+        135.0,
+        305.0,
+        150.0,
+        155.0,
+        135.0,
+        305.0,
+        260.0,
+        205.0,
+        290.0,
+        115.0,
+        170.0,
+        180.0,
+        120.0,
+        230.0,
+        105.0,
+        150.0,
+        150.0,
+        105.0
+      ],
+      "episodes": 30,
+      "step": 250000,
+      "human_normalized_score": 0.03726354091317594
+    }
+  ],
+  "q_bias_tracking": [
+    {
+      "step": 50000,
+      "avg_q": 0.7284649014472961,
+      "mean_eval_return": 139.0,
+      "mean_eval_q": 0.7298869170975089,
+      "mean_eval_mc_return": 0.9139363969146348,
+      "mean_q_bias": -0.18404947981712594
+    },
+    {
+      "step": 100000,
+      "avg_q": 1.5334227085113525,
+      "mean_eval_return": 237.0,
+      "mean_eval_q": 1.4063456269020573,
+      "mean_eval_mc_return": 1.5460767643150384,
+      "mean_q_bias": -0.13973113741298104
+    },
+    {
+      "step": 150000,
+      "avg_q": 2.6006808280944824,
+      "mean_eval_return": 128.0,
+      "mean_eval_q": 1.8898346292650268,
+      "mean_eval_mc_return": 1.0169425520549895,
+      "mean_q_bias": 0.8728920772100373
+    },
+    {
+      "step": 200000,
+      "avg_q": 3.197239875793457,
+      "mean_eval_return": 201.0,
+      "mean_eval_q": 2.2765168363071755,
+      "mean_eval_mc_return": 1.4772647752700183,
+      "mean_q_bias": 0.7992520610371572
+    },
+    {
+      "step": 250000,
+      "avg_q": 3.693185329437256,
+      "mean_eval_return": 204.66666666666666,
+      "mean_eval_q": 2.5524882398126567,
+      "mean_eval_mc_return": 1.6755483845316954,
+      "mean_q_bias": 0.8769398552809613
+    }
+  ]
+}
