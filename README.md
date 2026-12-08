@@ -4,7 +4,7 @@ Comparative evaluation of **Vanilla DQN**, **Double DQN**, and **Dueling DQN** a
 
 * **Course**: TEK-3601 Machine Vision
 * **Institution**: UiT The Arctic University of Norway
-* **Candidate Number**: 35
+* **Candidate Number**: 32
 
 ---
 
@@ -68,7 +68,7 @@ $$\text{HNS} = \frac{\text{Score}_{\text{agent}} - \text{Score}_{\text{random}}}
 ### Human-Normalized Score Comparison
 ![HNS Comparison](figures/hns_comparison.png)
 
-### Dueling Value–Advantage Decomposition (RQ2)
+### Dueling Value-Advantage Decomposition (RQ2)
 ![Dueling Decomposition](figures/dueling_decomposition.png)
 
 ---
