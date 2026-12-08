@@ -396,20 +396,20 @@ def plot_architecture_diagram(output_path: str = "figures/architecture_diagram.p
         )
 
     # Shared CNN backbone
-    ax.text(3.2, 4.88, "Shared Nature CNN Backbone", ha="center", va="center", fontsize=11, fontweight="bold")
-    draw_box(0.2, 2.0, 1.3, 1.15, "Input\n4 x 84 x 84\n(Stacked Gray)", fc="#f4f6f7", ec="#566573", fs=8.5)
-    draw_box(1.85, 2.0, 1.25, 1.15, "Conv1 (ReLU)\n32 x 8x8, s=4\n32 x 20 x 20", fc="#ebf5fb", ec="#2471a3", fs=8.3)
-    draw_box(3.45, 2.0, 1.25, 1.15, "Conv2 (ReLU)\n64 x 4x4, s=2\n64 x 9 x 9", fc="#ebf5fb", ec="#2471a3", fs=8.3)
-    draw_box(5.05, 2.0, 1.25, 1.15, "Conv3 (ReLU)\n64 x 3x3, s=1\n64 x 7 x 7\n(Flatten 3136)", fc="#ebf5fb", ec="#2471a3", fs=8.0)
+    ax.text(3.2, 4.88, "Shared Nature CNN Backbone", ha="center", va="center", fontsize=11.5, fontweight="bold")
+    draw_box(0.2, 2.0, 1.3, 1.15, "Input\n4 x 84 x 84\n(Stacked Gray)", fc="#f4f6f7", ec="#566573", fs=9.0)
+    draw_box(1.85, 2.0, 1.25, 1.15, "Conv1 (ReLU)\n32 x 8x8, s=4\n32 x 20 x 20", fc="#ebf5fb", ec="#2471a3", fs=8.8)
+    draw_box(3.45, 2.0, 1.25, 1.15, "Conv2 (ReLU)\n64 x 4x4, s=2\n64 x 9 x 9", fc="#ebf5fb", ec="#2471a3", fs=8.8)
+    draw_box(5.05, 2.0, 1.25, 1.15, "Conv3 (ReLU)\n64 x 3x3, s=1\n64 x 7 x 7\n(Flatten 3136)", fc="#ebf5fb", ec="#2471a3", fs=8.5)
 
     draw_arrow(1.5, 2.575, 1.85, 2.575)
     draw_arrow(3.1, 2.575, 3.45, 2.575)
     draw_arrow(4.7, 2.575, 5.05, 2.575)
 
     # Upper branch: Standard DQN / Double DQN
-    ax.text(9.35, 4.88, "Standard Head (Vanilla / Double DQN)", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#922b21")
-    draw_box(7.1, 3.65, 1.75, 0.95, "FC (ReLU)\n3136 -> 512", fc="#fdedec", ec="#c0392b", fs=8.6)
-    draw_box(9.45, 3.65, 2.25, 0.95, "Linear Q-Head\n512 -> |A|\nQ(s, a)", fc="#fdedec", ec="#c0392b", fs=8.6, bold=True)
+    ax.text(9.35, 4.88, "Standard Head (Vanilla / Double DQN)", ha="center", va="center", fontsize=11.0, fontweight="bold", color="#922b21")
+    draw_box(7.1, 3.65, 1.75, 0.95, "FC (ReLU)\n3136 -> 512", fc="#fdedec", ec="#c0392b", fs=9.2)
+    draw_box(9.45, 3.65, 2.25, 0.95, "Linear Q-Head\n512 -> |A|\nQ(s, a)", fc="#fdedec", ec="#c0392b", fs=9.5, bold=True)
     draw_arrow(6.3, 2.9, 7.1, 4.12)
     draw_arrow(8.85, 4.12, 9.45, 4.12)
 
@@ -417,10 +417,10 @@ def plot_architecture_diagram(output_path: str = "figures/architecture_diagram.p
     ax.plot([6.8, 11.8], [3.2, 3.2], linestyle="--", color="#999999", linewidth=1.0)
 
     # Lower branch: Dueling DQN
-    ax.text(9.35, 2.88, "Dueling Head (Dueling DQN)", ha="center", va="center", fontsize=10.5, fontweight="bold", color="#196f3d")
-    draw_box(7.1, 1.65, 1.85, 0.9, "Value Stream\n3136 -> 512 -> 1\nV(s)", fc="#eafaf1", ec="#1e8449", fs=8.4)
-    draw_box(7.1, 0.35, 1.85, 0.9, "Advantage Stream\n3136 -> 512 -> |A|\nA(s, a)", fc="#eafaf1", ec="#1e8449", fs=8.4)
-    draw_box(9.55, 0.78, 2.15, 1.35, "Aggregation\nQ(s,a) = V(s) +\n(A(s,a) - mean A)", fc="#d4efdf", ec="#1e8449", fs=8.5, bold=True)
+    ax.text(9.35, 2.88, "Dueling Head (Dueling DQN)", ha="center", va="center", fontsize=11.0, fontweight="bold", color="#196f3d")
+    draw_box(7.1, 1.65, 1.85, 0.9, "Value Stream\n3136 -> 512 -> 1\nV(s)", fc="#eafaf1", ec="#1e8449", fs=9.0)
+    draw_box(7.1, 0.35, 1.85, 0.9, "Advantage Stream\n3136 -> 512 -> |A|\nA(s, a)", fc="#eafaf1", ec="#1e8449", fs=9.0)
+    draw_box(9.55, 0.78, 2.15, 1.35, "Aggregation\nQ(s,a) = V(s) +\n(A(s,a) - mean A)", fc="#d4efdf", ec="#1e8449", fs=9.2, bold=True)
 
     draw_arrow(6.3, 2.35, 7.1, 2.1)
     draw_arrow(6.3, 2.2, 7.1, 0.8)
