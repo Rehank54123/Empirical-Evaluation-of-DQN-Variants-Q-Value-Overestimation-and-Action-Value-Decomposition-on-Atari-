@@ -266,3 +266,29 @@ def make_atari_env(
         
     return env
 
+
+def verify_frame_skip(env_ids=None, expected_skip: int = 4):
+    """Verify via ALE frame counter that each wrapped env.step advances exactly expected_skip frames."""
+    if env_ids is None:
+        env_ids = [
+            "ALE/Pong-v5",
+            "ALE/SpaceInvaders-v5",
+            "ALE/MsPacman-v5",
+            "ALE/Seaquest-v5",
+        ]
+    for env_id in env_ids:
+        env = make_atari_env(env_id, is_eval=True, frame_skip=expected_skip)
+        env.reset(seed=1)
+        f0 = env.unwrapped.ale.getFrameNumber()
+        env.step(0)
+        f1 = env.unwrapped.ale.getFrameNumber()
+        delta = f1 - f0
+        env.close()
+        assert delta == expected_skip, f"{env_id}: expected {expected_skip} frames/step, got {delta}"
+        print(f"{env_id}: verified {delta} emulator frames/step (sticky p=0.25)")
+
+
+if __name__ == "__main__":
+    verify_frame_skip()
+
+
